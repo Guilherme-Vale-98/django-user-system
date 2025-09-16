@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+
+{% block title %}Adicionar Usuário{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <h1>Cadastrar Novo Usuário</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" novalidate class="form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="{{ form.name.id_for_label }}">Nome: </label>
+            {{ form.name }}
+            {% if form.name.errors %}
+                <p class="error">{{ form.name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email: </label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <p class="error">{{ form.email.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn">Salvar</button>
+    </form>
+    <div class="back-link-wrapper">
+        <a href="{% url 'user_list' %}" class="btn">Voltar para lista</a>
+    </div>
+    
+</div>
+
+{% endblock %}
